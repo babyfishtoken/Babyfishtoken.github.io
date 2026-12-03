@@ -336,7 +336,7 @@
     <button class="btn-play" onclick="doAction('play')">🎠 بازی</button>
     <button class="btn-story" onclick="doAction('story')">📖 قصه</button>
     <button class="btn-hug" onclick="doAction('hug')">🤗 بغل</button>
-    <button class="btn-sing" onclick="doAction('sing')">🎵 آواز</button>
+    <button class="btn-sing" onclick="doAction('sing')">🎵 شعر</button>
     <button class="btn-walk" onclick="doAction('walk')">🚶 قدم زدن</button>
   </div>
 
@@ -365,7 +365,7 @@ const actions = {
   milk:   { mom:'🤱', fx:'🍼', effects:{hunger:+30}, score:10, love:+3, needSleep:false,
             msgs:['رضا شیر خورد و سیر شد! 🍼','شیر مامان، عسل رضا! 😍','رضا با ولع شیر می‌خوره!'], anim:'bounce' },
   food:   { mom:'🥄', fx:'🥣', effects:{hunger:+40}, score:12, love:+4, needSleep:false,
-            msgs:['رضا غذاش رو خورد! 🥣','حریره بادام خوشمزه! 😋','شکم رضا سیر شد!'], anim:'bounce' },
+            msgs:['رضا سوپ خورد! 🥣','سوپ خوشمزه! 😋','شکم رضا سیر شد!'], anim:'bounce' },
   diaper: { mom:'🧷', fx:'✨', effects:{diaper:+100}, score:10, love:+3, needSleep:false,
             msgs:['پوشک عوض شد! تمیز و خشک! ✨','رضا دیگه اذیت نمی‌شه! 🧷','مامان پوشک رو عوض کرد!'], anim:'wiggle' },
   bath:   { mom:'🛁', fx:'🫧', effects:{hygiene:+100}, score:15, love:+5, needSleep:false,
@@ -379,7 +379,7 @@ const actions = {
   hug:    { mom:'🤗', fx:'💖', effects:{love:+15, sleep:+5}, score:10, love:+10, needSleep:false,
             msgs:['بغل گرم مامان! 🤗','رضا تو بغل مامان آروم شد! 💖','قلب رضا پر از عشق!'], anim:'bounce' },
   sing:   { mom:'🎵', fx:'🎵', effects:{love:+10, sleep:+15}, score:12, love:+7, needSleep:false,
-            msgs:['آواز لالایی! 🎵','مامان ساناز آواز خوند! 🎶','رضا با آواز آروم شد!'], anim:'spin' },
+            msgs:['مامان شعر خوند! 🎵','لا لا لا، گلِ من! 🎶','رضا با شعر آروم شد!'], anim:'spin' },
   walk:   { mom:'🚶', fx:'🌳', effects:{love:+6, sleep:+5, hygiene:-5}, score:8, love:+5, needSleep:false,
             msgs:['قدم زدن تو پارک! 🚶','هوا خوری رضا! 🌳','رضا از بیرون لذت برد!'], anim:'wiggle' }
 };
@@ -628,4 +628,4 @@ function closeModal(){
 updateUI();
 </script>
 </body>
-     </html>
+ </html>
