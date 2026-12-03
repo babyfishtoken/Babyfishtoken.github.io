@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مامان ساناز و رضا</title>
+<title>خاله بازی</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
   body {
@@ -12,78 +12,151 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 15px;
+    padding: 12px;
+    overflow: hidden;
   }
   .game-container {
     background: #fff;
     border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
     max-width: 820px;
     width: 100%;
     overflow: hidden;
+    position: relative;
   }
+
+  /* ==== هدر ==== */
   .header {
     background: linear-gradient(135deg, #7e57c2, #ec407a);
     color: #fff;
-    padding: 15px;
+    padding: 12px;
     text-align: center;
+    position: relative;
   }
-  .header h1 { font-size: 24px; }
+  .header h1 { font-size: 24px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+  .combo-badge {
+    position: absolute;
+    top: 8px; left: 10px;
+    background: #ffd600;
+    color: #333;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: none;
+    animation: pulse 0.5s infinite alternate;
+  }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
 
-  /* ==== صحنه با دو شخصیت ==== */
+  /* ==== تایمر ==== */
+  .timer-bar {
+    height: 8px;
+    background: #eee;
+    position: relative;
+    overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #ffeb3b, #f44336);
+    width: 100%;
+    transition: width 0.1s linear;
+  }
+  .timer-text {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #c2185b;
+    background: #fff;
+    padding: 2px 10px;
+    border-radius: 10px;
+    z-index: 5;
+  }
+
+  /* ==== آمار بالا ==== */
+  .top-stats {
+    display: flex; justify-content: space-around;
+    padding: 8px; background: #fce4ec; font-size: 13px; color: #666;
+  }
+  .top-stats b { color: #c2185b; font-size: 16px; }
+
+  /* ==== صحنه ==== */
   .scene {
     display: flex;
     justify-content: space-around;
     align-items: flex-end;
-    padding: 20px 10px 10px;
+    padding: 18px 10px 10px;
     background: linear-gradient(180deg, #e1f5fe, #fff);
-    min-height: 200px;
+    min-height: 190px;
     position: relative;
+    overflow: hidden;
   }
-  .character {
-    text-align: center;
-    transition: transform 0.3s;
-  }
+  .character { text-align: center; transition: transform 0.3s; }
   .character .emoji {
-    font-size: 70px;
-    display: block;
-    line-height: 1;
+    font-size: 68px; display: block; line-height: 1;
+    transition: transform 0.2s;
   }
   .character .name {
-    font-size: 13px;
-    font-weight: bold;
-    color: #555;
-    margin-top: 5px;
-    background: #fff;
-    padding: 3px 12px;
-    border-radius: 12px;
-    display: inline-block;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-size: 12px; font-weight: bold; color: #555;
+    margin-top: 5px; background: #fff;
+    padding: 3px 12px; border-radius: 12px;
+    display: inline-block; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
   .baby-wet { animation: shake 0.6s infinite; }
-  .baby-cry { animation: shake 0.3s infinite; }
+  .baby-cry { animation: shake 0.25s infinite; }
   @keyframes shake {
     0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-6px) rotate(-3deg); }
-    75% { transform: translateX(6px) rotate(3deg); }
+    25% { transform: translateX(-7px) rotate(-4deg); }
+    75% { transform: translateX(7px) rotate(4deg); }
   }
   .bounce { animation: bounce 0.5s; }
   @keyframes bounce {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-  }
-  .heart {
-    position: absolute;
-    font-size: 24px;
-    animation: floatUp 1.2s ease-out forwards;
-    pointer-events: none;
-  }
-  @keyframes floatUp {
-    0% { opacity: 1; transform: translateY(0) scale(0.5); }
-    100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-25px) scale(1.15); }
   }
 
-  /* ==== نوار وضعیت رضا ==== */
+  /* ==== افکت‌ها ==== */
+  .fx {
+    position: absolute;
+    font-size: 26px;
+    pointer-events: none;
+    animation: floatUp 1.2s ease-out forwards;
+    z-index: 20;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.4); }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.6); }
+  }
+  .screen-flash {
+    position: absolute; inset: 0;
+    background: rgba(255,0,0,0.35);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 30;
+  }
+  .screen-flash.fire { animation: flash 0.5s; }
+  @keyframes flash { 0%,100% { opacity: 0; } 30% { opacity: 1; } }
+
+  .big-text {
+    position: absolute;
+    top: 45%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 34px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px #ec407a, 0 0 20px #ec407a;
+    z-index: 40;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .big-text.show { animation: bigPop 1s ease-out; }
+  @keyframes bigPop {
+    0% { transform: translate(-50%,-50%) scale(0) rotate(-15deg); opacity: 0; }
+    40% { transform: translate(-50%,-50%) scale(1.4) rotate(5deg); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(1) rotate(0); opacity: 0; }
+  }
+
+  /* ==== نیازهای رضا ==== */
   .baby-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -92,25 +165,25 @@
     background: #f3e5f5;
   }
   .bstat {
-    background: #fff;
-    border-radius: 12px;
-    padding: 8px 4px;
-    text-align: center;
+    background: #fff; border-radius: 12px;
+    padding: 8px 4px; text-align: center;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  .bstat.danger {
+    animation: dangerPulse 0.5s infinite alternate;
+    box-shadow: 0 0 12px #f44336;
+  }
+  @keyframes dangerPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
   }
   .bstat .icon { font-size: 18px; }
   .bstat .bar {
-    height: 8px;
-    background: #eee;
-    border-radius: 5px;
-    margin-top: 5px;
-    overflow: hidden;
+    height: 8px; background: #eee;
+    border-radius: 5px; margin-top: 5px; overflow: hidden;
   }
-  .bstat .fill {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 0.4s;
-  }
+  .bstat .fill { height: 100%; border-radius: 5px; transition: width 0.4s; }
   .fill.hunger { background: #ff9800; }
   .fill.diaper { background: #8d6e63; }
   .fill.hygiene { background: #03a9f4; }
@@ -119,40 +192,28 @@
 
   /* ==== پیام ==== */
   .message-box {
-    padding: 15px;
-    text-align: center;
-    min-height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 12px; text-align: center;
+    min-height: 55px; display: flex;
+    align-items: center; justify-content: center;
   }
-  .message {
-    font-size: 16px;
-    color: #444;
-    line-height: 1.6;
-  }
+  .message { font-size: 15px; color: #444; line-height: 1.6; font-weight: bold; }
 
   /* ==== دکمه‌ها ==== */
   .actions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
-    padding: 15px;
-    background: #fafafa;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px; padding: 15px; background: #fafafa;
   }
   button {
     padding: 14px 8px;
-    border: none;
-    border-radius: 15px;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.2s;
-    font-weight: bold;
-    color: #fff;
+    border: none; border-radius: 15px;
+    font-size: 14px; cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+    font-weight: bold; color: #fff;
+    position: relative;
   }
-  button:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-  button:active:not(:disabled) { transform: translateY(0); }
+  button:hover:not(:disabled) { transform: translateY(-3px) scale(1.03); box-shadow: 0 5px 15px rgba(0,0,0,0.25); }
+  button:active:not(:disabled) { transform: translateY(0) scale(0.97); }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-milk { background: #ff9800; }
   .btn-food { background: #43a047; }
@@ -161,40 +222,57 @@
   .btn-sleep { background: #7e57c2; }
   .btn-play { background: #ec407a; }
 
+  /* ==== دکمه شروع ==== */
+  .start-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 60; color: #fff; text-align: center; padding: 20px;
+  }
+  .start-overlay.hidden { display: none; }
+  .start-overlay h2 { font-size: 26px; margin-bottom: 12px; }
+  .start-overlay p { font-size: 15px; line-height: 1.9; margin-bottom: 20px; opacity: 0.9; }
+  .start-overlay button {
+    background: linear-gradient(135deg, #ec407a, #7e57c2);
+    padding: 16px 50px; font-size: 18px; border-radius: 50px;
+  }
+
+  /* ==== مودال ==== */
   .modal {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.6);
-    display: none; justify-content: center; align-items: center; z-index: 100;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none; justify-content: center;
+    align-items: center; z-index: 100;
   }
   .modal.show { display: flex; }
   .modal-content {
     background: #fff; padding: 30px; border-radius: 25px;
     text-align: center; max-width: 380px; margin: 20px;
+    animation: popIn 0.3s;
   }
-  .modal-content h2 { color: #7e57c2; margin-bottom: 12px; font-size: 20px; }
+  @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-content h2 { color: #7e57c2; margin-bottom: 12px; font-size: 22px; }
   .modal-content p { color: #555; margin-bottom: 18px; line-height: 1.8; }
   .modal-content button { background: #ec407a; padding: 12px 40px; }
-
-  .top-stats {
-    display: flex; justify-content: space-around;
-    padding: 8px; background: #fce4ec; font-size: 13px; color: #666;
-  }
-  .top-stats b { color: #c2185b; font-size: 16px; }
 </style>
 </head>
 <body>
-<div class="game-container">
+<div class="game-container" id="gameContainer">
   <div class="header">
-    <h1>👩‍👦 مامان ساناز و رضا</h1>
+    <h1>🔥 خاله بازی 🔥</h1>
+    <div class="combo-badge" id="comboBadge">🔥 کمبو ×۲</div>
   </div>
+
+  <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
 
   <div class="top-stats">
     <div>⭐ امتیاز: <b id="scoreVal">۰</b></div>
     <div>🏆 سطح: <b id="levelVal">۱</b></div>
-    <div>💖 عشق مامان: <b id="loveVal">۵۰</b></div>
+    <div>💖 عشق: <b id="loveVal">۵۰</b></div>
+    <div>⏱️ زمان: <b id="timeVal">۶۰</b></div>
   </div>
 
-  <!-- صحنه دو شخصیت -->
   <div class="scene" id="scene">
     <div class="character">
       <span class="emoji" id="momAvatar">👩</span>
@@ -204,26 +282,27 @@
       <span class="emoji" id="babyAvatar">👶</span>
       <span class="name">رضا</span>
     </div>
+    <div class="screen-flash" id="screenFlash"></div>
+    <div class="big-text" id="bigText"></div>
   </div>
 
-  <!-- وضعیت نیازهای رضا -->
   <div class="baby-stats">
-    <div class="bstat">
+    <div class="bstat" id="bstatHunger">
       <div class="icon">🍼</div>
       <div class="bar"><div class="fill hunger" id="hungerFill" style="width:50%"></div></div>
       <div class="label">گرسنگی</div>
     </div>
-    <div class="bstat">
+    <div class="bstat" id="bstatDiaper">
       <div class="icon">🧷</div>
       <div class="bar"><div class="fill diaper" id="diaperFill" style="width:100%"></div></div>
       <div class="label">پوشک</div>
     </div>
-    <div class="bstat">
+    <div class="bstat" id="bstatHygiene">
       <div class="icon">🛁</div>
       <div class="bar"><div class="fill hygiene" id="hygieneFill" style="width:100%"></div></div>
       <div class="label">تمیزی</div>
     </div>
-    <div class="bstat">
+    <div class="bstat" id="bstatSleep">
       <div class="icon">😴</div>
       <div class="bar"><div class="fill sleep" id="sleepFill" style="width:100%"></div></div>
       <div class="label">خواب</div>
@@ -231,7 +310,7 @@
   </div>
 
   <div class="message-box">
-    <div class="message" id="message">سلام! من مامان سانازم. باید از رضا مراقبت کنم. چی کار کنم؟</div>
+    <div class="message" id="message">دکمه شروع رو بزن تا ماجراجویی شروع بشه!</div>
   </div>
 
   <div class="actions">
@@ -242,87 +321,231 @@
     <button class="btn-sleep" onclick="doAction('sleep')">😴 خواب</button>
     <button class="btn-play" onclick="doAction('play')">🎠 بازی</button>
   </div>
+
+  <!-- صفحه شروع -->
+  <div class="start-overlay" id="startOverlay">
+    <h2>🔥 خاله بازی 🔥</h2>
+    <p>
+      مامان ساناز باید از رضا مراقبت کنه!<br>
+      ⏱️ فقط ۶۰ ثانیه وقت داری!<br>
+      🔥 پشت سر هم کار کن تا کمبو بگیری!<br>
+      ⚡ هر ۱۵ ثانیه یه بحران ناگهانی میاد!
+    </p>
+    <button onclick="startGame()">شروع بازی 🚀</button>
+  </div>
 </div>
 
 <div class="modal" id="modal">
   <div class="modal-content">
-    <h2 id="modalTitle">🎉 تبریک!</h2>
+    <h2 id="modalTitle">🎉</h2>
     <p id="modalText"></p>
-    <button onclick="closeModal()">ادامه بازی</button>
+    <button onclick="closeModal()">ادامه</button>
   </div>
 </div>
 
 <script>
 // ==== وضعیت بازی ====
 const state = {
-  // نیازهای رضا (۰ = خیلی بد، ۱۰۰ = عالی)
-  hunger: 50,     // گرسنگی (پایین = گرسنه)
-  diaper: 100,    // تمیزی پوشک (پایین = کثیف)
-  hygiene: 100,   // تمیزی بدن
-  sleep: 100,     // خواب (پایین = خواب‌آلود)
-  // آمار مامان
-  score: 0,
-  level: 1,
-  love: 50,
-  isSleeping: false
+  hunger: 50, diaper: 100, hygiene: 100, sleep: 100,
+  score: 0, level: 1, love: 50,
+  isSleeping: false,
+  running: false,
+  timeLeft: 60,
+  combo: 0,
+  lastActionTime: 0,
+  crisisActive: false
 };
 
 const actions = {
-  milk: {
-    momEmoji: '🤱', babyEmoji: '👶🍼',
-    messages: ['رضا شیر خورد و سیر شد! 🍼', 'مامان ساناز به رضا شیر داد. 😍', 'رضا با ولع شیر می‌خوره!'],
-    effects: { hunger: +30 },
-    score: 10, love: +3,
-    needSleep: false
-  },
-  food: {
-    momEmoji: '🥄', babyEmoji: '👶😋',
-    messages: ['رضا غذاش رو خورد! 🥣', 'مامان ساناز به رضا غذا داد. 😋', 'رضا حریره بادام خورد!'],
-    effects: { hunger: +40 },
-    score: 12, love: +4,
-    needSleep: false
-  },
-  diaper: {
-    momEmoji: '🧷', babyEmoji: '👶😊',
-    messages: ['پوشک رضا عوض شد! ✨', 'رضا دیگه تمیز و خوشحاله!', 'مامان پوشک رو عوض کرد. 🧷'],
-    effects: { diaper: +100 },
-    score: 10, love: +3,
-    needSleep: false
-  },
-  bath: {
-    momEmoji: '🛁', babyEmoji: '👶🫧',
-    messages: ['رضا حموم کرد و برق زد! ✨', 'مامان ساناز رضا رو حموم کرد. 🛁', 'رضا با حباب‌ها بازی کرد!'],
-    effects: { hygiene: +100 },
-    score: 15, love: +5,
-    needSleep: false
-  },
-  sleep: {
-    momEmoji: '🤱', babyEmoji: '👶😴',
-    messages: ['رضا خوابید... لالایی! 🌙', 'مامان ساناز رضا رو خوابوند. 😴', 'رضا تو بغل مامان خوابش برد. 💤'],
-    effects: { sleep: +100 },
-    score: 10, love: +3,
-    needSleep: true
-  },
-  play: {
-    momEmoji: '🤗', babyEmoji: '👶😄',
-    messages: ['مامان با رضا بازی کرد! 🎠', 'رضا کلی خندید! 😄', 'آلوچه آلوچه! مامان و رضا شاد بودن.'],
-    effects: { love: +10 },
-    score: 8, love: +8,
-    needSleep: false
-  }
+  milk:    { mom:'🤱', baby:'👶🍼', fx:'🍼', effects:{hunger:+30}, score:10, love:+3, needSleep:false,
+             msgs:['رضا شیر خورد! 🍼','شیر دادن به رضا! 😍','رضا سیر شد!'] },
+  food:    { mom:'🥄', baby:'👶😋', fx:'🥣', effects:{hunger:+40}, score:12, love:+4, needSleep:false,
+             msgs:['رضا غذا خورد! 🥣','حریره بادام! 😋','رضا شکمش سیر شد!'] },
+  diaper:  { mom:'🧷', baby:'👶😊', fx:'✨', effects:{diaper:+100}, score:10, love:+3, needSleep:false,
+             msgs:['پوشک عوض شد! ✨','رضا تمیز شد!','مامان پوشک رو عوض کرد!'] },
+  bath:    { mom:'🛁', baby:'👶🫧', fx:'🫧', effects:{hygiene:+100}, score:15, love:+5, needSleep:false,
+             msgs:['رضا حموم کرد! ✨','حباب‌بازی! 🫧','رضا برق زد!'] },
+  sleep:   { mom:'🤱', baby:'👶😴', fx:'🌙', effects:{sleep:+100}, score:10, love:+3, needSleep:true,
+             msgs:['لالایی... رضا خوابید! 🌙','رضا تو بغل مامان خوابید! 💤','خواب خوش رضا!'] },
+  play:    { mom:'🤗', baby:'👶😄', fx:'💕', effects:{love:+10}, score:8, love:+8, needSleep:false,
+             msgs:['بازی با رضا! 🎠','رضا کلی خندید! 😄','آلوچه آلوچه! 💕'] }
 };
 
-// ==== توابع کمکی ====
-function toPersian(num) {
-  return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+function toPersian(n){ return n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
+function clamp(v,min=0,max=100){ return Math.max(min,Math.min(max,v)); }
+
+// ==== شروع بازی ====
+function startGame(){
+  document.getElementById('startOverlay').classList.add('hidden');
+  state.running = true;
+  state.timeLeft = 60;
+  state.score = 0; state.level = 1; state.love = 50;
+  state.hunger = 50; state.diaper = 100; state.hygiene = 100; state.sleep = 100;
+  state.combo = 0;
+  document.getElementById('message').textContent = 'بجنب! زمان داره می‌گذره! ⏱️';
+  updateUI();
+  startTimer();
+  startNeedsDecay();
+  startCrisisTimer();
 }
 
-function clamp(v, min = 0, max = 100) {
-  return Math.max(min, Math.min(max, v));
+// ==== تایمر اصلی ====
+let mainTimer, decayTimer, crisisTimer, clockTick;
+function startTimer(){
+  clearInterval(mainTimer);
+  mainTimer = setInterval(()=>{
+    if(!state.running) return;
+    state.timeLeft--;
+    document.getElementById('timeVal').textContent = toPersian(state.timeLeft);
+    document.getElementById('timerFill').style.width = (state.timeLeft/60*100)+'%';
+    if(state.timeLeft <= 0) endGame();
+  }, 1000);
 }
 
-// ==== به‌روزرسانی رابط کاربری ====
-function updateUI() {
+// ==== کاهش نیازها ====
+function startNeedsDecay(){
+  clearInterval(decayTimer);
+  decayTimer = setInterval(()=>{
+    if(!state.running) return;
+    if(state.isSleeping){
+      state.sleep = clamp(state.sleep + 2);
+      state.hunger = clamp(state.hunger - 1.5);
+    } else {
+      state.hunger = clamp(state.hunger - 3);
+      state.diaper = clamp(state.diaper - 2.5);
+      state.hygiene = clamp(state.hygiene - 2);
+      state.sleep = clamp(state.sleep - 2.5);
+    }
+    updateUI();
+  }, 3000);
+}
+
+// ==== بحران ناگهانی ====
+function startCrisisTimer(){
+  clearInterval(crisisTimer);
+  crisisTimer = setInterval(()=>{
+    if(!state.running) return;
+    triggerCrisis();
+  }, 15000);
+}
+
+function triggerCrisis(){
+  if(state.crisisActive || !state.running) return;
+  state.crisisActive = true;
+
+  const crises = [
+    { need:'hunger', icon:'😭', msg:'🚨 بحران! رضا خیلی گرسنه‌ست!' },
+    { need:'diaper', icon:'💩', msg:'🚨 بحران! پوشک رضا کثیف شد!' },
+    { need:'hygiene', icon:'🤢', msg:'🚨 بحران! رضا کثیف شد!' },
+    { need:'sleep', icon:'🥱', msg:'🚨 بحران! رضا از خستگی می‌افته!' }
+  ];
+  const c = crises[Math.floor(Math.random()*crises.length)];
+  state[c.need] = clamp(state[c.need] - 40);
+
+  document.getElementById('message').textContent = c.msg;
+  flashScreen();
+  showBigText('🚨 بحران!');
+  showFx(c.icon, 50);
+  updateUI();
+
+  // پایان بحران بعد از حل شدن
+  setTimeout(()=>{ state.crisisActive = false; }, 6000);
+}
+
+// ==== اجرای عمل ====
+function doAction(key){
+  if(!state.running) return;
+  const action = actions[key];
+  const msgBox = document.getElementById('message');
+
+  if(state.isSleeping && !action.needSleep && key !== 'play'){
+    msgBox.textContent = '🤫 رضا خوابه! بیدارش نکن!';
+    return;
+  }
+
+  // کمبو
+  const now = Date.now();
+  if(now - state.lastActionTime < 3000){
+    state.combo++;
+  } else {
+    state.combo = 1;
+  }
+  state.lastActionTime = now;
+
+  const comboBadge = document.getElementById('comboBadge');
+  if(state.combo >= 2){
+    comboBadge.style.display = 'block';
+    comboBadge.textContent = `🔥 کمبو ×${toPersian(state.combo)}`;
+    showBigText(`🔥 ×${toPersian(state.combo)}`);
+  } else {
+    comboBadge.style.display = 'none';
+  }
+
+  // انیمیشن مامان
+  const mom = document.getElementById('momAvatar');
+  mom.textContent = action.mom;
+  mom.classList.add('bounce');
+  setTimeout(()=>{ mom.classList.remove('bounce'); mom.textContent='👩'; }, 600);
+
+  // اعمال اثرات
+  if(action.effects.hunger) state.hunger = clamp(state.hunger + action.effects.hunger);
+  if(action.effects.diaper) state.diaper = clamp(state.diaper + action.effects.diaper);
+  if(action.effects.hygiene) state.hygiene = clamp(state.hygiene + action.effects.hygiene);
+  if(action.effects.sleep) state.sleep = clamp(state.sleep + action.effects.sleep);
+
+  if(key === 'sleep'){
+    state.isSleeping = true;
+    setTimeout(()=>{
+      state.isSleeping = false;
+      if(state.running) msgBox.textContent = '🌞 رضا بیدار شد!';
+      updateUI();
+    }, 7000);
+  }
+
+  // امتیاز با ضریب کمبو
+  const multiplier = Math.min(state.combo, 5);
+  state.score += action.score * multiplier;
+  state.love = clamp(state.love + action.love);
+
+  // افکت‌ها
+  showFx(action.fx, 40 + Math.random()*20);
+  if(multiplier >= 3) showFx('🔥', 70);
+
+  const rnd = action.msgs[Math.floor(Math.random()*action.msgs.length)];
+  msgBox.textContent = rnd + (multiplier>1 ? ` (×${toPersian(multiplier)})` : '');
+
+  updateUI();
+  checkLevelUp();
+}
+
+// ==== افکت‌ها ====
+function showFx(emoji, leftPercent){
+  const scene = document.getElementById('scene');
+  const fx = document.createElement('div');
+  fx.className = 'fx';
+  fx.textContent = emoji;
+  fx.style.left = leftPercent + '%';
+  fx.style.top = '50%';
+  scene.appendChild(fx);
+  setTimeout(()=>fx.remove(), 1200);
+}
+
+function flashScreen(){
+  const f = document.getElementById('screenFlash');
+  f.classList.add('fire');
+  setTimeout(()=>f.classList.remove('fire'), 500);
+}
+
+function showBigText(txt){
+  const b = document.getElementById('bigText');
+  b.textContent = txt;
+  b.classList.remove('show');
+  void b.offsetWidth;
+  b.classList.add('show');
+}
+
+// ==== به‌روزرسانی UI ====
+function updateUI(){
   document.getElementById('hungerFill').style.width = state.hunger + '%';
   document.getElementById('diaperFill').style.width = state.diaper + '%';
   document.getElementById('hygieneFill').style.width = state.hygiene + '%';
@@ -332,145 +555,69 @@ function updateUI() {
   document.getElementById('levelVal').textContent = toPersian(state.level);
   document.getElementById('loveVal').textContent = toPersian(state.love);
 
-  // ظاهر رضا بر اساس وضعیت
+  // هشدار قرمز
+  document.getElementById('bstatHunger').classList.toggle('danger', state.hunger < 25);
+  document.getElementById('bstatDiaper').classList.toggle('danger', state.diaper < 25);
+  document.getElementById('bstatHygiene').classList.toggle('danger', state.hygiene < 25);
+  document.getElementById('bstatSleep').classList.toggle('danger', state.sleep < 25);
+
+  // ظاهر رضا
   const baby = document.getElementById('babyAvatar');
   baby.className = 'emoji';
-  if (state.isSleeping) {
-    baby.textContent = '😴';
-  } else if (state.hunger < 25) {
-    baby.textContent = '😭';
-    baby.classList.add('baby-cry');
-  } else if (state.diaper < 25) {
-    baby.textContent = '😣';
-    baby.classList.add('baby-wet');
-  } else if (state.hygiene < 25) {
-    baby.textContent = '🤢';
-  } else if (state.sleep < 25) {
-    baby.textContent = '🥱';
-  } else {
-    baby.textContent = '👶';
+  if(state.isSleeping){ baby.textContent = '😴'; }
+  else if(state.hunger < 20){ baby.textContent = '😭'; baby.classList.add('baby-cry'); }
+  else if(state.diaper < 20){ baby.textContent = '😣'; baby.classList.add('baby-wet'); }
+  else if(state.hygiene < 20){ baby.textContent = '🤢'; }
+  else if(state.sleep < 20){ baby.textContent = '🥱'; }
+  else { baby.textContent = '👶'; }
+}
+
+// ==== ارتقای سطح ====
+function checkLevelUp(){
+  const nl = Math.floor(state.score / 150) + 1;
+  if(nl > state.level){
+    state.level = nl;
+    state.timeLeft += 10;
+    showBigText('🎉 سطح جدید!');
+    showModal('🎉 ارتقای سطح!', `به سطح ${toPersian(state.level)} رسیدی! +۱۰ ثانیه زمان گرفتی!`);
   }
 }
 
-// ==== نمایش قلب شناور ====
-function showHeart(emoji = '💖') {
-  const scene = document.getElementById('scene');
-  const heart = document.createElement('div');
-  heart.className = 'heart';
-  heart.textContent = emoji;
-  heart.style.left = (40 + Math.random() * 20) + '%';
-  heart.style.top = '50%';
-  scene.appendChild(heart);
-  setTimeout(() => heart.remove(), 1200);
+// ==== پایان بازی ====
+function endGame(){
+  state.running = false;
+  clearInterval(mainTimer); clearInterval(decayTimer); clearInterval(crisisTimer);
+
+  const avg = (state.hunger + state.diaper + state.hygiene + state.sleep) / 4;
+  let rank, msg;
+  if(state.score >= 500 && avg >= 70){ rank = '🏆 مامان طلایی!'; msg = 'فوق‌العاده بودی! رضا خیلی خوشحاله!'; }
+  else if(state.score >= 300){ rank = '🥈 مامان حرفه‌ای!'; msg = 'عالی بود! رضا راضی و خوشحاله!'; }
+  else if(state.score >= 150){ rank = '🥉 مامان خوب!'; msg = 'خوب بود! می‌تونی بهتر کنی!'; }
+  else { rank = '😅 مامان تازه‌کار!'; msg = 'رضا یه کم ناراضی بود... دوباره تلاش کن!'; }
+
+  showModal(rank, `${msg}\n\n⭐ امتیاز: ${toPersian(state.score)}\n💖 عشق: ${toPersian(state.love)}\n\nدوباره بازی کن!`);
+  document.querySelector('#modal button').onclick = ()=>{ closeModal(); resetGame(); };
 }
 
-// ==== اجرای عمل ====
-function doAction(key) {
-  const action = actions[key];
-  const msgBox = document.getElementById('message');
-
-  // اگر رضا خوابه فقط بعضی کارها مجازه
-  if (state.isSleeping && !action.needSleep) {
-    // بیدارش نکن! مگر کار خاص
-    if (key !== 'play') {
-      msgBox.textContent = '🤫 رضا خوابه! نباید بیدارش کنی. بذار استراحت کنه.';
-      return;
-    }
-  }
-
-  // واکنش مامان و رضا
-  const mom = document.getElementById('momAvatar');
-  const baby = document.getElementById('babyAvatar');
-  mom.textContent = action.momEmoji;
-  baby.textContent = action.babyEmoji;
-  mom.classList.add('bounce');
-  setTimeout(() => { mom.classList.remove('bounce'); }, 500);
-
-  // اعمال اثرات
-  if (action.effects.hunger) state.hunger = clamp(state.hunger + action.effects.hunger);
-  if (action.effects.diaper) state.diaper = clamp(state.diaper + action.effects.diaper);
-  if (action.effects.hygiene) state.hygiene = clamp(state.hygiene + action.effects.hygiene);
-  if (action.effects.sleep) state.sleep = clamp(state.sleep + action.effects.sleep);
-
-  if (key === 'sleep') {
-    state.isSleeping = true;
-    setTimeout(() => {
-      state.isSleeping = false;
-      msgBox.textContent = '🌞 رضا بیدار شد! دوباره باید ازش مراقبت کنی.';
-      updateUI();
-    }, 8000);
-  }
-
-  state.score += action.score;
-  state.love = clamp(state.love + (action.love || 0));
-
-  // نمایش پیام
-  const rnd = action.messages[Math.floor(Math.random() * action.messages.length)];
-  msgBox.textContent = rnd;
-
-  showHeart(key === 'bath' ? '🫧' : key === 'play' ? '💕' : '💖');
-
-  setTimeout(() => {
-    mom.textContent = '👩';
-    updateUI();
-  }, 1000);
-
+function resetGame(){
+  document.getElementById('startOverlay').classList.remove('hidden');
+  document.getElementById('comboBadge').style.display = 'none';
+  state.isSleeping = false;
   updateUI();
-  checkLevelUp();
-  checkCrisis();
 }
-
-// ==== بررسی ارتقای سطح ====
-function checkLevelUp() {
-  const newLevel = Math.floor(state.score / 100) + 1;
-  if (newLevel > state.level) {
-    state.level = newLevel;
-    state.love = clamp(state.love + 10);
-    showModal('🎉 ارتقای سطح!', `تبریک مامان ساناز! به سطح ${toPersian(state.level)} رسیدی! رضا خیلی خوشحاله! 🎊`);
-  }
-}
-
-// ==== هشدار بحران ====
-function checkCrisis() {
-  const msgBox = document.getElementById('message');
-  if (state.hunger < 15) {
-    msgBox.textContent = '😭 رضا خیلی گرسنه‌ست! سریع بهش شیر بده!';
-  } else if (state.diaper < 15) {
-    msgBox.textContent = '😣 پوشک رضا کثیفه! عوضش کن!';
-  } else if (state.hygiene < 15) {
-    msgBox.textContent = '🤢 رضا کثیفه! باید حمومش کنی!';
-  } else if (state.sleep < 15) {
-    msgBox.textContent = '🥱 رضا خیلی خوابش میاد! بذار بخوابه!';
-  }
-}
-
-// ==== گذر زمان (نیازها کاهش پیدا می‌کنند) ====
-setInterval(() => {
-  if (state.isSleeping) {
-    state.sleep = clamp(state.sleep + 2); // در خواب استراحت
-    state.hunger = clamp(state.hunger - 1);
-  } else {
-    state.hunger = clamp(state.hunger - 2);
-    state.diaper = clamp(state.diaper - 1.5);
-    state.hygiene = clamp(state.hygiene - 1);
-    state.sleep = clamp(state.sleep - 1.5);
-  }
-  updateUI();
-  checkCrisis();
-}, 4000);
 
 // ==== مودال ====
-function showModal(title, text) {
+function showModal(title, text){
   document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalText').textContent = text;
+  document.getElementById('modalText').innerText = text;
   document.getElementById('modal').classList.add('show');
 }
-function closeModal() {
+function closeModal(){
   document.getElementById('modal').classList.remove('show');
 }
 
-// شروع
+// شروع اولیه
 updateUI();
 </script>
 </body>
-       </html>
+                                       </html>
