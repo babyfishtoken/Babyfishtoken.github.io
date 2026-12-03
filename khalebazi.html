@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی خاله بازی</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .game-container {
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    max-width: 800px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #ec407a, #f06292);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  .header h1 { font-size: 28px; }
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #fce4ec;
+    font-size: 14px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c2185b;
+  }
+  .stat .label { color: #666; }
+  .scene {
+    padding: 25px;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .avatar {
+    font-size: 80px;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+  }
+  .avatar.bounce { animation: bounce 0.5s; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .message {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 20px;
+    min-height: 50px;
+    line-height: 1.6;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 20px;
+    background: #fafafa;
+  }
+  button {
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    font-weight: bold;
+    color: #fff;
+  }
+  button:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  button:active:not(:disabled) { transform: translateY(0); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-shop { background: #43a047; }
+  .btn-cook { background: #fb8c00; }
+  .btn-clean { background: #039be5; }
+  .btn-play { background: #8e24aa; }
+  .btn-rest { background: #6d4c41; }
+  .btn-gift { background: #e53935; }
+  .progress-bar {
+    width: 90%;
+    height: 18px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 10px auto;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ec407a, #ff80ab);
+    width: 0%;
+    transition: width 0.5s;
+    border-radius: 10px;
+  }
+  .modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+  .modal.show { display: flex; }
+  .modal-content {
+    background: #fff;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 400px;
+    margin: 20px;
+  }
+  .modal-content h2 { color: #c2185b; margin-bottom: 15px; }
+  .modal-content p { color: #555; margin-bottom: 20px; line-height: 1.8; }
+  .modal-content button {
+    background: #ec407a;
+    padding: 12px 40px;
+  }
+  .level-badge {
+    display: inline-block;
+    background: #ec407a;
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <div class="header">
+    <h1>👩‍🍳 خاله بازی</h1>
+    <span class="level-badge" id="levelBadge">سطح ۱</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="value" id="energyVal">۱۰۰</div><div class="label">⚡ انرژی</div></div>
+    <div class="stat"><div class="value" id="moneyVal">۵۰</div><div class="label">💰 پول</div></div>
+    <div class="stat"><div class="value" id="happinessVal">۵۰</div><div class="label">😊 شادی</div></div>
+    <div class="stat"><div class="value" id="scoreVal">۰</div><div class="label">⭐ امتیاز</div></div>
+  </div>
+
+  <div class="scene">
+    <div class="avatar" id="avatar">👩</div>
+    <div class="message" id="message">سلام! من خاله هستم. امروز چه کاری انجام بدهم؟</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-shop" onclick="doAction('shop')">🛒 خرید</button>
+    <button class="btn-cook" onclick="doAction('cook')">🍳 آشپزی</button>
+    <button class="btn-clean" onclick="doAction('clean')">🧹 تمیزکاری</button>
+    <button class="btn-play" onclick="doAction('play')">🎠 بازی با بچه</button>
+    <button class="btn-rest" onclick="doAction('rest')">😴 استراحت</button>
+    <button class="btn-gift" onclick="doAction('gift')">🎁 هدیه</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle">🎉 تبریک!</h2>
+    <p id="modalText"></p>
+    <button onclick="closeModal()">ادامه بازی</button>
+  </div>
+</div>
+
+<script>
+const state = {
+  energy: 100,
+  money: 50,
+  happiness: 50,
+  score: 0,
+  level: 1
+};
+
+const actions = {
+  shop: {
+    emoji: '🛒',
+    messages: ['رفتم بازار خرید کردم!', 'مواد لازم رو خریدم.', 'با سبد خرید برگشتم.'],
+    energy: -15, money: -20, happiness: +5, score: +10,
+    requireMoney: true
+  },
+  cook: {
+    emoji: '🍳',
+    messages: ['غذای خوشمزه پختم!', 'قورمه سبزی آماده شد!', 'بوی آشپزی همه جا رو پر کرد.'],
+    energy: -20, money: +15, happiness: +10, score: +15,
+    requireEnergy: true
+  },
+  clean: {
+    emoji: '🧹',
+    messages: ['خونه رو برق انداختم!', 'همه جا تمیز و مرتب شد.', 'گردگیری کردم.'],
+    energy: -15, money: 0, happiness: +8, score: +12,
+    requireEnergy: true
+  },
+  play: {
+    emoji: '🎠',
+    messages: ['با بچه‌ها بازی کردم!', 'کلی خندیدیم و بازی کردیم.', 'با بچه‌ها تو پارک بودیم.'],
+    energy: -10, money: 0, happiness: +15, score: +8,
+    requireEnergy: true
+  },
+  rest: {
+    emoji: '😴',
+    messages: ['یه چرت کوتاه زدم.', 'استراحت کردم و انرژی گرفتم.', 'یه قهوه خوردم و ریلکس کردم.'],
+    energy: +30, money: 0, happiness: +5, score: +2,
+    requireEnergy: false
+  },
+  gift: {
+    emoji: '🎁',
+    messages: ['یه هدیه قشنگ خریدم!', 'به همه هدیه دادم.', 'سورپرایز آماده کردم!'],
+    energy: -10, money: -25, happiness: +20, score: +20,
+    requireMoney: true
+  }
+};
+
+function toPersian(num) {
+  return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+function updateUI() {
+  document.getElementById('energyVal').textContent = toPersian(state.energy);
+  document.getElementById('moneyVal').textContent = toPersian(state.money);
+  document.getElementById('happinessVal').textContent = toPersian(state.happiness);
+  document.getElementById('scoreVal').textContent = toPersian(state.score);
+  document.getElementById('levelBadge').textContent = 'سطح ' + toPersian(state.level);
+
+  const progress = Math.min(100, (state.score % 100));
+  document.getElementById('progressFill').style.width = progress + '%';
+
+  // Check for level up
+  const newLevel = Math.floor(state.score / 100) + 1;
+  if (newLevel > state.level) {
+    state.level = newLevel;
+    showModal('🎉 ارتقای سطح!', `تبریک! به سطح ${toPersian(state.level)} رسیدی! 🎊`);
+  }
+}
+
+function doAction(key) {
+  const action = actions[key];
+
+  if (action.requireMoney && state.money < 20) {
+    document.getElementById('message').textContent = '❌ پول کافی نداری! اول آشپزی کن تا پول دربیاری.';
+    return;
+  }
+  if (action.requireEnergy && state.energy < 20) {
+    document.getElementById('message').textContent = '❌ خیلی خسته‌ای! یه کم استراحت کن.';
+    return;
+  }
+
+  state.energy = Math.max(0, Math.min(100, state.energy + action.energy));
+  state.money = Math.max(0, state.money + action.money);
+  state.happiness = Math.max(0, Math.min(100, state.happiness + action.happiness));
+  state.score += action.score;
+
+  const avatar = document.getElementById('avatar');
+  avatar.textContent = action.emoji;
+  avatar.classList.add('bounce');
+  setTimeout(() => {
+    avatar.textContent = '👩';
+    avatar.classList.remove('bounce');
+  }, 1200);
+
+  const randomMsg = action.messages[Math.floor(Math.random() * action.messages.length)];
+  document.getElementById('message').textContent = randomMsg;
+
+  updateUI();
+}
+
+function showModal(title, text) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// Initial render
+updateUI();
+</script>
+</body>
+  </html>
