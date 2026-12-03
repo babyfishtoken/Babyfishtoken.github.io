@@ -6,13 +6,17 @@
 <title>خاله بازی</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
+  html, body { height: 100%; }
   body {
     background: linear-gradient(135deg, #e3f2fd, #fce4ec, #f3e5f5);
     background-size: 400% 400%;
     animation: bgShift 12s ease infinite;
     min-height: 100vh;
-    display: flex; justify-content: center; align-items: center;
-    padding: 12px; overflow: hidden;
+    display: flex; justify-content: center;
+    align-items: flex-start;
+    padding: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
   @keyframes bgShift {
     0%,100% { background-position: 0% 50%; }
@@ -23,19 +27,18 @@
     box-shadow: 0 15px 50px rgba(126,87,194,0.35);
     max-width: 840px; width: 100%;
     overflow: hidden; position: relative;
+    margin: auto;
   }
 
-  /* هدر */
   .header {
     background: linear-gradient(135deg, #7e57c2, #ec407a, #ff9800);
     background-size: 200% 200%;
     animation: headerShift 6s ease infinite;
-    color: #fff; padding: 14px; text-align: center;
+    color: #fff; padding: 12px; text-align: center;
   }
   @keyframes headerShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  .header h1 { font-size: 24px; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  .header h1 { font-size: 22px; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
 
-  /* تایمر */
   .timer-bar { height: 9px; background: #eee; overflow: hidden; }
   .timer-fill {
     height: 100%;
@@ -45,29 +48,27 @@
     box-shadow: 0 0 10px rgba(244,67,54,0.6);
   }
 
-  /* آمار */
   .top-stats {
     display: flex; justify-content: space-around;
-    padding: 8px; background: #fce4ec; font-size: 13px; color: #666;
+    padding: 6px; background: #fce4ec; font-size: 12px; color: #666;
   }
-  .top-stats b { color: #c2185b; font-size: 16px; }
+  .top-stats b { color: #c2185b; font-size: 15px; }
 
-  /* صحنه */
   .scene {
     display: flex; justify-content: space-around;
-    align-items: flex-end; padding: 18px 10px 10px;
+    align-items: flex-end; padding: 12px 10px 8px;
     background: linear-gradient(180deg, #e1f5fe, #fff);
-    min-height: 200px; position: relative; overflow: hidden;
+    min-height: 160px; position: relative; overflow: hidden;
   }
   .character { text-align: center; position: relative; z-index: 2; }
   .character .emoji {
-    font-size: 70px; display: block; line-height: 1;
+    font-size: 62px; display: block; line-height: 1;
     transition: transform 0.25s;
   }
   .character .name {
-    font-size: 12px; font-weight: bold; color: #555;
-    margin-top: 5px; background: #fff;
-    padding: 3px 12px; border-radius: 12px;
+    font-size: 11px; font-weight: bold; color: #555;
+    margin-top: 4px; background: #fff;
+    padding: 2px 10px; border-radius: 12px;
     display: inline-block; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
   .baby-wet { animation: shake 0.6s infinite; }
@@ -80,7 +81,7 @@
   .bounce { animation: bounce 0.55s; }
   @keyframes bounce {
     0%,100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-28px) scale(1.2); }
+    50% { transform: translateY(-25px) scale(1.2); }
   }
   .spin { animation: spin 0.6s; }
   @keyframes spin {
@@ -95,19 +96,18 @@
     75% { transform: rotate(12deg); }
   }
 
-  /* افکت‌ها */
   .fx {
-    position: absolute; font-size: 26px;
+    position: absolute; font-size: 24px;
     pointer-events: none;
     animation: floatUp 1.4s ease-out forwards;
     z-index: 20;
   }
   @keyframes floatUp {
     0% { opacity: 1; transform: translateY(0) scale(0.4) rotate(0); }
-    100% { opacity: 0; transform: translateY(-110px) scale(1.7) rotate(20deg); }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.7) rotate(20deg); }
   }
   .fx-sparkle {
-    position: absolute; font-size: 20px;
+    position: absolute; font-size: 18px;
     pointer-events: none;
     animation: sparkle 1s ease-out forwards;
     z-index: 20;
@@ -130,7 +130,7 @@
   .big-text {
     position: absolute; top: 45%; left: 50%;
     transform: translate(-50%, -50%) scale(0);
-    font-size: 32px; font-weight: bold; color: #fff;
+    font-size: 30px; font-weight: bold; color: #fff;
     text-shadow: 0 0 12px #ec407a, 0 0 24px #ec407a;
     z-index: 40; pointer-events: none; white-space: nowrap;
   }
@@ -141,9 +141,8 @@
     100% { transform: translate(-50%,-50%) scale(1) rotate(0); opacity: 0; }
   }
 
-  /* پروانه‌ها */
   .butterfly {
-    position: absolute; font-size: 22px;
+    position: absolute; font-size: 20px;
     pointer-events: none; z-index: 15;
     animation: fly 3s ease-in-out infinite;
   }
@@ -154,14 +153,13 @@
     75% { transform: translate(15px,-10px) rotate(10deg); }
   }
 
-  /* نیازها */
   .baby-stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 8px; padding: 12px; background: #f3e5f5;
+    gap: 7px; padding: 10px; background: #f3e5f5;
   }
   .bstat {
     background: #fff; border-radius: 12px;
-    padding: 8px 4px; text-align: center;
+    padding: 6px 4px; text-align: center;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     transition: transform 0.2s, box-shadow 0.2s;
   }
@@ -173,10 +171,10 @@
     from { transform: scale(1); }
     to { transform: scale(1.07); }
   }
-  .bstat .icon { font-size: 18px; }
+  .bstat .icon { font-size: 16px; }
   .bstat .bar {
-    height: 8px; background: #eee;
-    border-radius: 5px; margin-top: 5px; overflow: hidden;
+    height: 7px; background: #eee;
+    border-radius: 5px; margin-top: 4px; overflow: hidden;
   }
   .bstat .fill {
     height: 100%; border-radius: 5px;
@@ -186,26 +184,24 @@
   .fill.diaper { background: linear-gradient(90deg,#8d6e63,#a1887f); }
   .fill.hygiene { background: linear-gradient(90deg,#03a9f4,#4fc3f7); }
   .fill.sleep { background: linear-gradient(90deg,#7e57c2,#b39ddb); }
-  .bstat .label { font-size: 10px; color: #777; margin-top: 3px; }
+  .bstat .label { font-size: 9px; color: #777; margin-top: 2px; }
 
-  /* پیام */
   .message-box {
-    padding: 12px; text-align: center;
-    min-height: 55px; display: flex;
+    padding: 10px; text-align: center;
+    min-height: 45px; display: flex;
     align-items: center; justify-content: center;
   }
-  .message { font-size: 15px; color: #444; line-height: 1.6; font-weight: bold; }
+  .message { font-size: 14px; color: #444; line-height: 1.5; font-weight: bold; }
 
-  /* دکمه‌ها */
   .actions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-    gap: 9px; padding: 14px; background: #fafafa;
+    grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+    gap: 8px; padding: 12px; background: #fafafa;
   }
   button {
-    padding: 13px 6px;
-    border: none; border-radius: 15px;
-    font-size: 13px; cursor: pointer;
+    padding: 12px 6px;
+    border: none; border-radius: 14px;
+    font-size: 12px; cursor: pointer;
     font-family: inherit; transition: all 0.15s;
     font-weight: bold; color: #fff;
     position: relative; overflow: hidden;
@@ -230,36 +226,46 @@
   .btn-sing { background: linear-gradient(135deg,#ab47bc,#ce93d8); }
   .btn-walk { background: linear-gradient(135deg,#5c6bc0,#7986cb); }
 
-  /* شروع */
   .start-btn-wrap {
-    padding: 15px; text-align: center; background: #fafafa;
+    padding: 14px; text-align: center; background: #fafafa;
   }
   .start-btn {
     background: linear-gradient(135deg, #ec407a, #7e57c2, #ff9800);
     background-size: 200% 200%;
     animation: headerShift 4s ease infinite;
-    padding: 15px 60px; font-size: 18px;
+    padding: 14px 55px; font-size: 17px;
     border-radius: 50px; box-shadow: 0 6px 20px rgba(126,87,194,0.4);
   }
   .hidden { display: none !important; }
 
-  /* مودال */
   .modal {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.7);
     display: none; justify-content: center;
     align-items: center; z-index: 100;
+    padding: 15px;
   }
   .modal.show { display: flex; }
   .modal-content {
-    background: #fff; padding: 30px; border-radius: 25px;
-    text-align: center; max-width: 380px; margin: 20px;
+    background: #fff; padding: 25px; border-radius: 25px;
+    text-align: center; max-width: 380px; width: 100%;
     animation: popIn 0.3s;
   }
   @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .modal-content h2 { color: #7e57c2; margin-bottom: 12px; font-size: 22px; }
-  .modal-content p { color: #555; margin-bottom: 18px; line-height: 1.8; white-space: pre-line; }
+  .modal-content h2 { color: #7e57c2; margin-bottom: 12px; font-size: 20px; }
+  .modal-content p { color: #555; margin-bottom: 16px; line-height: 1.8; white-space: pre-line; }
   .modal-content button { background: #ec407a; padding: 12px 40px; }
+
+  /* موبایل کوچیک */
+  @media (max-width: 480px) {
+    .header h1 { font-size: 19px; }
+    .scene { min-height: 130px; }
+    .character .emoji { font-size: 52px; }
+    .top-stats { font-size: 11px; }
+    .top-stats b { font-size: 13px; }
+    .actions { grid-template-columns: repeat(3, 1fr); }
+    button { font-size: 11px; padding: 10px 4px; }
+  }
 </style>
 </head>
 <body>
@@ -352,36 +358,26 @@ const state = {
 };
 
 const actions = {
-  milk:   { mom:'🤱', baby:'👶🍼', fx:'🍼', effects:{hunger:+30}, score:10, love:+3, needSleep:false,
-            msgs:['رضا شیر خورد و سیر شد! 🍼','شیر مامان، عسل رضا! 😍','رضا با ولع شیر می‌خوره!'],
-            anim:'bounce' },
-  food:   { mom:'🥄', baby:'👶😋', fx:'🥣', effects:{hunger:+40}, score:12, love:+4, needSleep:false,
-            msgs:['رضا غذاش رو خورد! 🥣','حریره بادام خوشمزه! 😋','شکم رضا سیر شد!'],
-            anim:'bounce' },
-  diaper: { mom:'🧷', baby:'👶😊', fx:'✨', effects:{diaper:+100}, score:10, love:+3, needSleep:false,
-            msgs:['پوشک عوض شد! تمیز و خشک! ✨','رضا دیگه اذیت نمی‌شه! 🧷','مامان پوشک رو عوض کرد!'],
-            anim:'wiggle' },
-  bath:   { mom:'🛁', baby:'👶🫧', fx:'🫧', effects:{hygiene:+100}, score:15, love:+5, needSleep:false,
-            msgs:['رضا حموم کرد و برق زد! ✨','حباب‌بازی تو وان! 🫧','رضا خوشبو و تمیز شد!'],
-            anim:'spin' },
-  sleep:  { mom:'🤱', baby:'👶😴', fx:'🌙', effects:{sleep:+100}, score:10, love:+3, needSleep:true,
-            msgs:['لالایی... رضا خوابش برد! 🌙','رضا تو بغل مامان خوابید! 💤','خواب خوش رضا!'],
-            anim:'bounce' },
-  play:   { mom:'🤗', baby:'👶😄', fx:'💕', effects:{love:+10}, score:8, love:+8, needSleep:false,
-            msgs:['بازی با رضا! 🎠','رضا کلی خندید! 😄','آلوچه آلوچه! 💕'],
-            anim:'spin' },
-  story:  { mom:'📖', baby:'👶🤩', fx:'📖', effects:{love:+8, sleep:+10}, score:12, love:+7, needSleep:false,
-            msgs:['مامان قصه گفت: یکی بود یکی نبود! 📖','قصه ماهی کوچولو! 🐟','رضا با قصه ذوق کرد!'],
-            anim:'wiggle' },
-  hug:    { mom:'🤗', baby:'👶🥰', fx:'💖', effects:{love:+15, sleep:+5}, score:10, love:+10, needSleep:false,
-            msgs:['بغل گرم مامان! 🤗','رضا تو بغل مامان آروم شد! 💖','قلب رضا پر از عشق!'],
-            anim:'bounce' },
-  sing:   { mom:'🎵', baby:'👶🎶', fx:'🎵', effects:{love:+10, sleep:+15}, score:12, love:+7, needSleep:false,
-            msgs:['آواز لالایی! 🎵','مامان ساناز آواز خوند! 🎶','رضا با آواز آروم شد!'],
-            anim:'spin' },
-  walk:   { mom:'🚶', baby:'👶🌳', fx:'🌳', effects:{love:+6, sleep:+5, hygiene:-5}, score:8, love:+5, needSleep:false,
-            msgs:['قدم زدن تو پارک! 🚶','هوا خوری رضا! 🌳','رضا از بیرون لذت برد!'],
-            anim:'wiggle' }
+  milk:   { mom:'🤱', fx:'🍼', effects:{hunger:+30}, score:10, love:+3, needSleep:false,
+            msgs:['رضا شیر خورد و سیر شد! 🍼','شیر مامان، عسل رضا! 😍','رضا با ولع شیر می‌خوره!'], anim:'bounce' },
+  food:   { mom:'🥄', fx:'🥣', effects:{hunger:+40}, score:12, love:+4, needSleep:false,
+            msgs:['رضا غذاش رو خورد! 🥣','حریره بادام خوشمزه! 😋','شکم رضا سیر شد!'], anim:'bounce' },
+  diaper: { mom:'🧷', fx:'✨', effects:{diaper:+100}, score:10, love:+3, needSleep:false,
+            msgs:['پوشک عوض شد! تمیز و خشک! ✨','رضا دیگه اذیت نمی‌شه! 🧷','مامان پوشک رو عوض کرد!'], anim:'wiggle' },
+  bath:   { mom:'🛁', fx:'🫧', effects:{hygiene:+100}, score:15, love:+5, needSleep:false,
+            msgs:['رضا حموم کرد و برق زد! ✨','حباب‌بازی تو وان! 🫧','رضا خوشبو و تمیز شد!'], anim:'spin' },
+  sleep:  { mom:'🤱', fx:'🌙', effects:{sleep:+100}, score:10, love:+3, needSleep:true,
+            msgs:['لالایی... رضا خوابش برد! 🌙','رضا تو بغل مامان خوابید! 💤','خواب خوش رضا!'], anim:'bounce' },
+  play:   { mom:'🤗', fx:'💕', effects:{love:+10}, score:8, love:+8, needSleep:false,
+            msgs:['بازی با رضا! 🎠','رضا کلی خندید! 😄','آلوچه آلوچه! 💕'], anim:'spin' },
+  story:  { mom:'📖', fx:'📖', effects:{love:+8, sleep:+10}, score:12, love:+7, needSleep:false,
+            msgs:['مامان قصه گفت: یکی بود یکی نبود! 📖','قصه ماهی کوچولو! 🐟','رضا با قصه ذوق کرد!'], anim:'wiggle' },
+  hug:    { mom:'🤗', fx:'💖', effects:{love:+15, sleep:+5}, score:10, love:+10, needSleep:false,
+            msgs:['بغل گرم مامان! 🤗','رضا تو بغل مامان آروم شد! 💖','قلب رضا پر از عشق!'], anim:'bounce' },
+  sing:   { mom:'🎵', fx:'🎵', effects:{love:+10, sleep:+15}, score:12, love:+7, needSleep:false,
+            msgs:['آواز لالایی! 🎵','مامان ساناز آواز خوند! 🎶','رضا با آواز آروم شد!'], anim:'spin' },
+  walk:   { mom:'🚶', fx:'🌳', effects:{love:+6, sleep:+5, hygiene:-5}, score:8, love:+5, needSleep:false,
+            msgs:['قدم زدن تو پارک! 🚶','هوا خوری رضا! 🌳','رضا از بیرون لذت برد!'], anim:'wiggle' }
 };
 
 function toPersian(n){ return n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
@@ -400,6 +396,7 @@ function startGame(){
   startNeedsDecay();
   startCrisisTimer();
   spawnButterflies();
+  document.getElementById('actionsArea').scrollIntoView({behavior:'smooth'});
 }
 
 let mainTimer, decayTimer, crisisTimer;
@@ -628,4 +625,4 @@ function closeModal(){
 updateUI();
 </script>
 </body>
-       </html>
+ </html>
