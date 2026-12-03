@@ -145,8 +145,9 @@
     100% { transform: translate(-50%,-50%) scale(1) rotate(0); opacity: 0; }
   }
 
+  /* فقط ۳ پروانه */
   .butterfly {
-    position: absolute; font-size: 18px;
+    position: absolute; font-size: 20px;
     pointer-events: none; z-index: 15;
     animation: fly 3s ease-in-out infinite;
   }
@@ -545,18 +546,23 @@ function showBigText(txt){
   b.classList.add('show');
 }
 
+/* فقط ۳ پروانه */
 function spawnButterflies(){
   const scene = document.getElementById('scene');
-  const emojis = ['🦋','🌸','🌺','✨'];
-  for(let i=0;i<3;i++){
+  const positions = [
+    { left: '15%', top: '20%', delay: '0s' },
+    { left: '50%', top: '10%', delay: '0.8s' },
+    { left: '80%', top: '25%', delay: '1.6s' }
+  ];
+  positions.forEach(p => {
     const b = document.createElement('div');
     b.className = 'butterfly';
-    b.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-    b.style.left = (10 + Math.random()*80) + '%';
-    b.style.top = (10 + Math.random()*50) + '%';
-    b.style.animationDelay = (Math.random()*2) + 's';
+    b.textContent = '🦋';
+    b.style.left = p.left;
+    b.style.top = p.top;
+    b.style.animationDelay = p.delay;
     scene.appendChild(b);
-  }
+  });
 }
 
 function updateUI(){
