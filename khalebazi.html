@@ -25,7 +25,7 @@
     overflow: hidden; position: relative;
   }
 
-  /* ==== هدر ==== */
+  /* هدر */
   .header {
     background: linear-gradient(135deg, #7e57c2, #ec407a, #ff9800);
     background-size: 200% 200%;
@@ -35,7 +35,7 @@
   @keyframes headerShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
   .header h1 { font-size: 24px; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
 
-  /* ==== تایمر ==== */
+  /* تایمر */
   .timer-bar { height: 9px; background: #eee; overflow: hidden; }
   .timer-fill {
     height: 100%;
@@ -45,14 +45,14 @@
     box-shadow: 0 0 10px rgba(244,67,54,0.6);
   }
 
-  /* ==== آمار ==== */
+  /* آمار */
   .top-stats {
     display: flex; justify-content: space-around;
     padding: 8px; background: #fce4ec; font-size: 13px; color: #666;
   }
   .top-stats b { color: #c2185b; font-size: 16px; }
 
-  /* ==== صحنه ==== */
+  /* صحنه */
   .scene {
     display: flex; justify-content: space-around;
     align-items: flex-end; padding: 18px 10px 10px;
@@ -95,7 +95,7 @@
     75% { transform: rotate(12deg); }
   }
 
-  /* ==== افکت‌ها ==== */
+  /* افکت‌ها */
   .fx {
     position: absolute; font-size: 26px;
     pointer-events: none;
@@ -124,9 +124,7 @@
   }
   .screen-flash.fire { animation: flash 0.5s; }
   @keyframes flash { 0%,100% { opacity: 0; } 30% { opacity: 1; } }
-  .screen-flash.green {
-    background: rgba(76,175,80,0.3);
-  }
+  .screen-flash.green { background: rgba(76,175,80,0.3); }
   .screen-flash.green.fire { animation: flash 0.5s; }
 
   .big-text {
@@ -143,7 +141,7 @@
     100% { transform: translate(-50%,-50%) scale(1) rotate(0); opacity: 0; }
   }
 
-  /* ==== پروانه‌ها ==== */
+  /* پروانه‌ها */
   .butterfly {
     position: absolute; font-size: 22px;
     pointer-events: none; z-index: 15;
@@ -156,7 +154,7 @@
     75% { transform: translate(15px,-10px) rotate(10deg); }
   }
 
-  /* ==== نیازها ==== */
+  /* نیازها */
   .baby-stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 8px; padding: 12px; background: #f3e5f5;
@@ -190,7 +188,7 @@
   .fill.sleep { background: linear-gradient(90deg,#7e57c2,#b39ddb); }
   .bstat .label { font-size: 10px; color: #777; margin-top: 3px; }
 
-  /* ==== پیام ==== */
+  /* پیام */
   .message-box {
     padding: 12px; text-align: center;
     min-height: 55px; display: flex;
@@ -198,7 +196,7 @@
   }
   .message { font-size: 15px; color: #444; line-height: 1.6; font-weight: bold; }
 
-  /* ==== دکمه‌ها ==== */
+  /* دکمه‌ها */
   .actions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
@@ -232,7 +230,7 @@
   .btn-sing { background: linear-gradient(135deg,#ab47bc,#ce93d8); }
   .btn-walk { background: linear-gradient(135deg,#5c6bc0,#7986cb); }
 
-  /* ==== شروع ==== */
+  /* شروع */
   .start-btn-wrap {
     padding: 15px; text-align: center; background: #fafafa;
   }
@@ -245,7 +243,7 @@
   }
   .hidden { display: none !important; }
 
-  /* ==== مودال ==== */
+  /* مودال */
   .modal {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.7);
@@ -346,7 +344,6 @@
 </div>
 
 <script>
-// ==== وضعیت بازی ====
 const state = {
   hunger: 50, diaper: 100, hygiene: 100, sleep: 100,
   score: 0, level: 1, love: 50,
@@ -354,44 +351,42 @@ const state = {
   timeLeft: 60, crisisActive: false
 };
 
-// ==== کارها ====
 const actions = {
   milk:   { mom:'🤱', baby:'👶🍼', fx:'🍼', effects:{hunger:+30}, score:10, love:+3, needSleep:false,
             msgs:['رضا شیر خورد و سیر شد! 🍼','شیر مامان، عسل رضا! 😍','رضا با ولع شیر می‌خوره!'],
-            anim:'bounce', flash:'green' },
+            anim:'bounce' },
   food:   { mom:'🥄', baby:'👶😋', fx:'🥣', effects:{hunger:+40}, score:12, love:+4, needSleep:false,
             msgs:['رضا غذاش رو خورد! 🥣','حریره بادام خوشمزه! 😋','شکم رضا سیر شد!'],
-            anim:'bounce', flash:'green' },
+            anim:'bounce' },
   diaper: { mom:'🧷', baby:'👶😊', fx:'✨', effects:{diaper:+100}, score:10, love:+3, needSleep:false,
             msgs:['پوشک عوض شد! تمیز و خشک! ✨','رضا دیگه اذیت نمی‌شه! 🧷','مامان پوشک رو عوض کرد!'],
-            anim:'wiggle', flash:'green' },
+            anim:'wiggle' },
   bath:   { mom:'🛁', baby:'👶🫧', fx:'🫧', effects:{hygiene:+100}, score:15, love:+5, needSleep:false,
             msgs:['رضا حموم کرد و برق زد! ✨','حباب‌بازی تو وان! 🫧','رضا خوشبو و تمیز شد!'],
-            anim:'spin', flash:'green' },
+            anim:'spin' },
   sleep:  { mom:'🤱', baby:'👶😴', fx:'🌙', effects:{sleep:+100}, score:10, love:+3, needSleep:true,
             msgs:['لالایی... رضا خوابش برد! 🌙','رضا تو بغل مامان خوابید! 💤','خواب خوش رضا!'],
-            anim:'bounce', flash:'green' },
+            anim:'bounce' },
   play:   { mom:'🤗', baby:'👶😄', fx:'💕', effects:{love:+10}, score:8, love:+8, needSleep:false,
             msgs:['بازی با رضا! 🎠','رضا کلی خندید! 😄','آلوچه آلوچه! 💕'],
-            anim:'spin', flash:'green' },
+            anim:'spin' },
   story:  { mom:'📖', baby:'👶🤩', fx:'📖', effects:{love:+8, sleep:+10}, score:12, love:+7, needSleep:false,
             msgs:['مامان قصه گفت: یکی بود یکی نبود! 📖','قصه ماهی کوچولو! 🐟','رضا با قصه ذوق کرد!'],
-            anim:'wiggle', flash:'green' },
+            anim:'wiggle' },
   hug:    { mom:'🤗', baby:'👶🥰', fx:'💖', effects:{love:+15, sleep:+5}, score:10, love:+10, needSleep:false,
             msgs:['بغل گرم مامان! 🤗','رضا تو بغل مامان آروم شد! 💖','قلب رضا پر از عشق!'],
-            anim:'bounce', flash:'green' },
+            anim:'bounce' },
   sing:   { mom:'🎵', baby:'👶🎶', fx:'🎵', effects:{love:+10, sleep:+15}, score:12, love:+7, needSleep:false,
             msgs:['آواز لالایی! 🎵','مامان ساناز آواز خوند! 🎶','رضا با آواز آروم شد!'],
-            anim:'spin', flash:'green' },
+            anim:'spin' },
   walk:   { mom:'🚶', baby:'👶🌳', fx:'🌳', effects:{love:+6, sleep:+5, hygiene:-5}, score:8, love:+5, needSleep:false,
             msgs:['قدم زدن تو پارک! 🚶','هوا خوری رضا! 🌳','رضا از بیرون لذت برد!'],
-            anim:'wiggle', flash:'green' }
+            anim:'wiggle' }
 };
 
 function toPersian(n){ return n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
 function clamp(v,min=0,max=100){ return Math.max(min,Math.min(max,v)); }
 
-// ==== شروع بازی ====
 function startGame(){
   document.getElementById('startWrap').classList.add('hidden');
   document.getElementById('actionsArea').classList.remove('hidden');
@@ -407,7 +402,6 @@ function startGame(){
   spawnButterflies();
 }
 
-// ==== تایمر ====
 let mainTimer, decayTimer, crisisTimer;
 function startTimer(){
   clearInterval(mainTimer);
@@ -437,7 +431,6 @@ function startNeedsDecay(){
   }, 3000);
 }
 
-// ==== بحران ====
 function startCrisisTimer(){
   clearInterval(crisisTimer);
   crisisTimer = setInterval(()=>{
@@ -465,7 +458,6 @@ function triggerCrisis(){
   setTimeout(()=>{ state.crisisActive = false; }, 6000);
 }
 
-// ==== اجرای عمل ====
 function doAction(key){
   if(!state.running) return;
   const action = actions[key];
@@ -476,13 +468,11 @@ function doAction(key){
     return;
   }
 
-  // انیمیشن مامان
   const mom = document.getElementById('momAvatar');
   mom.textContent = action.mom;
   mom.classList.add(action.anim);
   setTimeout(()=>{ mom.classList.remove(action.anim); mom.textContent='👩'; }, 650);
 
-  // اعمال اثرات
   if(action.effects.hunger) state.hunger = clamp(state.hunger + action.effects.hunger);
   if(action.effects.diaper) state.diaper = clamp(state.diaper + action.effects.diaper);
   if(action.effects.hygiene) state.hygiene = clamp(state.hygiene + action.effects.hygiene);
@@ -501,7 +491,6 @@ function doAction(key){
   state.score += action.score;
   state.love = clamp(state.love + action.love);
 
-  // افکت‌ها
   showFx(action.fx, 40 + Math.random()*20);
   showSparkles();
   flashScreen('green');
@@ -513,7 +502,6 @@ function doAction(key){
   checkLevelUp();
 }
 
-// ==== افکت‌ها ====
 function showFx(emoji, leftPercent){
   const scene = document.getElementById('scene');
   const fx = document.createElement('div');
@@ -571,7 +559,6 @@ function spawnButterflies(){
   }
 }
 
-// ==== UI ====
 function updateUI(){
   document.getElementById('hungerFill').style.width = state.hunger + '%';
   document.getElementById('diaperFill').style.width = state.diaper + '%';
@@ -597,7 +584,6 @@ function updateUI(){
   else { baby.textContent = '👶'; }
 }
 
-// ==== ارتقای سطح ====
 function checkLevelUp(){
   const nl = Math.floor(state.score / 150) + 1;
   if(nl > state.level){
@@ -608,7 +594,6 @@ function checkLevelUp(){
   }
 }
 
-// ==== پایان ====
 function endGame(){
   state.running = false;
   clearInterval(mainTimer); clearInterval(decayTimer); clearInterval(crisisTimer);
@@ -631,7 +616,6 @@ function resetGame(){
   updateUI();
 }
 
-// ==== مودال ====
 function showModal(title, text){
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalText').innerText = text;
@@ -644,4 +628,4 @@ function closeModal(){
 updateUI();
 </script>
 </body>
- </html>
+       </html>
